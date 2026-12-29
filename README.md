@@ -41,7 +41,7 @@ flowchart LR
     P["User Prompt<br/>(Code Smell, Refactor, Review)"] --> S["SKILL.md<br/>(Router & Workflows)"]
     S --> G{"Gate 0:<br/>Simpler native<br/>solution?"}
     G -- "Yes" --> N["Recommend Native Idiom<br/>(Closure, Union, Module)"]
-    G -- "No" --> D["Smell Diagnosis &<br/>Confused-Pair Matrix"]
+    G -- "No" --> D["Smell Diagnosis"]
     D --> R["Read 1-2 Files Only<br/>from references/"]
     R --> O["Idiomatic Implementation,<br/>Role Mapping & Trade-offs"]
 ```
@@ -53,7 +53,7 @@ flowchart LR
 | **Progressive Disclosure** | Loads only the 1–2 relevant pattern files on demand — keeping context lean and focused. |
 | **Simplicity Gate (Gate 0)** | Stops agents from over-engineering simple code when closures, discriminated unions, or modules suffice. |
 | **Code Smell → Pattern Routing** | Diagnoses real symptoms (giant `switch`, telescoping constructors, subclass explosion, `N:N` coupling) even when you don't name a pattern. |
-| **Confused-Pair Disambiguation** | Separates commonly mixed pairs upfront (*Strategy vs State*, *Adapter vs Facade*, *Decorator vs Proxy*, *Composite vs Decorator*, *Factory Method vs Abstract Factory*). |
+| **Confused-Pair Disambiguation** | Separates commonly mixed pairs using the *Relations with Other Patterns* section of each reference file (*Strategy vs State*, *Adapter vs Facade*, *Decorator vs Proxy*, *Composite vs Decorator*, *Factory Method vs Abstract Factory*). |
 | **Native Mermaid UML & TypeScript** | 100% original MIT-licensed prose, Mermaid `classDiagram`s, realistic software-engineering TypeScript skeletons, and zero external image dependencies. |
 | **Zero Runtime Dependencies** | Pure Markdown with no vendor-specific tool calls — portable across every AI coding agent. |
 

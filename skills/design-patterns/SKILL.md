@@ -31,7 +31,7 @@ Select the branch matching the user's request and drive it to its **completion c
 
 1. **Inspect the real codebase context** (language, existing interfaces, and the actual axis of variation — what genuinely changes today).
 2. **Simplicity Gate (Gate 0):** evaluate whether a native language feature (first-class function/closure, discriminated union, module, plain composition) solves the problem more cleanly than a full pattern. When it does, recommend the simpler solution first and present the pattern as an opt-in upgrade path; when unsure, read `references/introduction/criticism.md`.
-3. **Map symptom → candidates** using the *Code Smell → Pattern* and *Confused Pairs* tables below.
+3. **Map symptom → candidates** using the *Code Smell → Pattern* table below.
 4. **Read the top 1–2 candidate files** from `references/` (*Problem & Trigger Symptoms*, *When to Use & When to Skip*, *Pros and Cons*, *Relations with Other Patterns*).
 5. **Deliver a concrete recommendation**: map every role from *Structure* onto actual types/files in the user's codebase and name at least one concrete trade-off from *Cons* in this project's context.
 
@@ -76,18 +76,6 @@ Select the branch matching the user's request and drive it to its **completion c
 | Uniform operations over nested tree hierarchies (containers & leaves) | `composite`, `visitor` |
 | High RAM usage from thousands of objects sharing immutable state | `flyweight` |
 | Lazy initialization, caching, access control, or logging around a service | `proxy`, `decorator` |
-
-## Disambiguating Confused Pairs
-
-| Confused Patterns | Core Distinction |
-| --- | --- |
-| **Strategy vs State** | *Strategy*: client injects an interchangeable, independent algorithm. *State*: states know about each other and trigger context transitions internally. |
-| **Adapter vs Facade** | *Adapter* makes an existing object match an expected interface. *Facade* defines a new, simpler interface over an entire subsystem. |
-| **Decorator vs Proxy** | *Decorator* stacks composable responsibilities chosen by the client. *Proxy* keeps the same interface to manage service lifecycle or access. |
-| **Composite vs Decorator** | *Composite* aggregates many children (`1:N`) into a tree. *Decorator* wraps exactly one object (`1:1`) to add behavior. |
-| **Factory Method vs Abstract Factory** | *Factory Method* delegates creating one product via inheritance. *Abstract Factory* creates entire matching families via composition. |
-| **Template Method vs Strategy** | *Template Method* fixes an algorithm skeleton via inheritance (class-level). *Strategy* swaps behavior at runtime via composition (object-level). |
-| **Observer vs Mediator vs CoR** | *Observer*: dynamic `1:N` event broadcast. *Mediator*: central `N:N` coordinator. *Chain of Responsibility*: sequential pass-along until handled. |
 
 ---
 
